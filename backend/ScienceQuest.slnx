@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/ScienceQuest.Api/ScienceQuest.Api.csproj" />
+    <Project Path="src/ScienceQuest.Application/ScienceQuest.Application.csproj" />
+    <Project Path="src/ScienceQuest.Contracts/ScienceQuest.Contracts.csproj" />
+    <Project Path="src/ScienceQuest.Domain/ScienceQuest.Domain.csproj" />
+    <Project Path="src/ScienceQuest.Infrastructure/ScienceQuest.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/ScienceQuest.UnitTests/ScienceQuest.UnitTests.csproj" />
+  </Folder>
+</Solution>

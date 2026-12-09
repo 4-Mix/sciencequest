@@ -1,0 +1,27 @@
+# .NET
+**/bin/
+**/obj/
+*.user
+*.suo
+
+# VS Code
+.vscode/
+
+# JetBrains
+.idea/
+
+# Android
+.gradle/
+**/build/
+local.properties
+*.apk
+*.aab
+
+# Secrets
+.env
+.env.*
+!*.example
+
+# OS
+.DS_Store
+Thumbs.db

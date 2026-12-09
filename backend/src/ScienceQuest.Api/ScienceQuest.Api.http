@@ -1,0 +1,6 @@
+@ScienceQuest.Api_HostAddress = http://localhost:5296
+
+GET {{ScienceQuest.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
