@@ -2,6 +2,7 @@ using ScienceQuest.Api.Endpoints;
 using ScienceQuest.Application.Abstractions;
 using ScienceQuest.Application.StudySessions;
 using ScienceQuest.Infrastructure.Persistence;
+using ScienceQuest.Infrastructure.AI;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -12,6 +13,27 @@ builder.Services.AddSingleton<
     InMemoryStudySessionRepository>();
 
 builder.Services.AddScoped<CreateStudySessionService>();
+
+var aiEndpoint = builder.Configuration["AI:Endpoint"];
+
+var aiDeployment = builder.Configuration["AI:DeploymentName"];
+
+if (string.IsNullOrWhiteSpace(aiEndpoint))
+{
+    throw new InvalidOperationException(
+        "AI:Endpoint configuration is missing.");
+}
+
+if (string.IsNullOrWhiteSpace(aiDeployment))
+{
+    throw new InvalidOperationException(
+        "AI:DeploymentName configuration is missing.");
+}
+
+builder.Services.AddSingleton<ILlmClient>(
+    _ => new AzureOpenAiClient(
+        aiEndpoint,
+        aiDeployment));
 
 var app = builder.Build();
 
