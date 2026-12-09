@@ -21,6 +21,7 @@
   <ItemGroup>
     <ProjectReference Include="..\..\src\ScienceQuest.Domain\ScienceQuest.Domain.csproj" />
     <ProjectReference Include="..\..\src\ScienceQuest.Application\ScienceQuest.Application.csproj" />
+      <ProjectReference Include="..\..\src\ScienceQuest.Infrastructure\ScienceQuest.Infrastructure.csproj" />
   </ItemGroup>
 
 </Project>

@@ -1,3 +1,4 @@
+using ScienceQuest.Application.LearningPlanning;
 using ScienceQuest.Api.Endpoints;
 using ScienceQuest.Application.Abstractions;
 using ScienceQuest.Application.StudySessions;
@@ -14,6 +15,9 @@ builder.Services.AddSingleton<
     InMemoryStudySessionRepository>();
 
 builder.Services.AddScoped<CreateStudySessionService>();
+builder.Services.AddSingleton<ILearningPlanRepository, InMemoryLearningPlanRepository>();
+builder.Services.AddSingleton<LearningPlanValidator>();
+builder.Services.AddSingleton<LearningPlannerService>();
 
 var aiEndpoint = builder.Configuration["AI:Endpoint"];
 
@@ -81,5 +85,11 @@ app.MapGet("/api/v1/system/info", () => Results.Ok(new
 }));
 
 app.MapStudySessionEndpoints();
+// Disabled unless an existing authentication scheme is configured by the hosting application.
+// See DYNAMIC_LEARNING_PLANNER.md for secure activation.
+if (builder.Configuration.GetValue<bool>("LearningPlanner:EnableEndpoint"))
+{
+    app.MapLearningPlanEndpoints();
+}
 
 app.Run();
