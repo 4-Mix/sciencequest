@@ -1,6 +1,8 @@
 package com.sciencequest.app.features.home
 
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -13,9 +15,9 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
 @Composable
 fun HomeScreen(
-    viewModel: HomeViewModel
+    viewModel: HomeViewModel,
+    onStartStudy: () -> Unit
 ) {
-
     val backendStatus by
         viewModel.backendStatus.collectAsStateWithLifecycle()
 
@@ -25,11 +27,13 @@ fun HomeScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(padding)
+                .verticalScroll(rememberScrollState())
                 .padding(24.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center
         ) {
 
+            // Logo
             Text(
                 text = "⚽",
                 style = MaterialTheme.typography.displayLarge
@@ -37,23 +41,69 @@ fun HomeScreen(
 
             Spacer(modifier = Modifier.height(16.dp))
 
+            // Titolo
             Text(
                 text = "ScienceQuest AI",
                 style = MaterialTheme.typography.headlineLarge,
                 fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.primary
+                color = MaterialTheme.colorScheme.primary,
+                textAlign = TextAlign.Center
             )
 
             Spacer(modifier = Modifier.height(8.dp))
 
+            // Sottotitolo
             Text(
                 text = "Il tuo allenatore scientifico personale",
                 style = MaterialTheme.typography.bodyLarge,
                 textAlign = TextAlign.Center
             )
 
-            Spacer(modifier = Modifier.height(40.dp))
+            Spacer(modifier = Modifier.height(32.dp))
 
+            // Card avvio studio
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(20.dp),
+                colors = CardDefaults.cardColors(
+                    containerColor = MaterialTheme.colorScheme.primaryContainer
+                )
+            ) {
+
+                Column(
+                    modifier = Modifier.padding(24.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+
+                    Text(
+                        text = "🎯 Pronto per una nuova missione?",
+                        style = MaterialTheme.typography.titleLarge,
+                        fontWeight = FontWeight.Bold,
+                        textAlign = TextAlign.Center
+                    )
+
+                    Spacer(modifier = Modifier.height(12.dp))
+
+                    Text(
+                        text = "Scegli cosa studiare oggi e iniziamo ad allenare la mente!",
+                        style = MaterialTheme.typography.bodyMedium,
+                        textAlign = TextAlign.Center
+                    )
+
+                    Spacer(modifier = Modifier.height(20.dp))
+
+                    Button(
+                        onClick = onStartStudy,
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Text("⚽ Inizia ad allenarti")
+                    }
+                }
+            }
+
+            Spacer(modifier = Modifier.height(24.dp))
+
+            // Card connessione backend
             Card(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(20.dp)
@@ -65,7 +115,7 @@ fun HomeScreen(
                 ) {
 
                     Text(
-                        text = "Backend Azure",
+                        text = "☁️ Backend Azure",
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold
                     )
@@ -75,7 +125,10 @@ fun HomeScreen(
                     when (val status = backendStatus) {
 
                         BackendStatus.Idle -> {
-                            Text("⚪ Connessione non verificata")
+                            Text(
+                                text = "⚪ Connessione non verificata",
+                                textAlign = TextAlign.Center
+                            )
                         }
 
                         BackendStatus.Loading -> {
@@ -85,14 +138,17 @@ fun HomeScreen(
                         BackendStatus.Connected -> {
                             Text(
                                 text = "🟢 Connesso",
-                                color = MaterialTheme.colorScheme.primary
+                                color = MaterialTheme.colorScheme.primary,
+                                fontWeight = FontWeight.Bold
                             )
                         }
 
                         is BackendStatus.Error -> {
+
                             Text(
                                 text = "🔴 Connessione non riuscita",
-                                color = MaterialTheme.colorScheme.error
+                                color = MaterialTheme.colorScheme.error,
+                                fontWeight = FontWeight.Bold
                             )
 
                             Spacer(modifier = Modifier.height(8.dp))
@@ -105,29 +161,38 @@ fun HomeScreen(
                         }
                     }
 
-                    Spacer(modifier = Modifier.height(24.dp))
+                    Spacer(modifier = Modifier.height(20.dp))
 
-                    Button(
+                    OutlinedButton(
                         onClick = {
                             viewModel.checkBackend()
                         },
                         enabled = backendStatus !is BackendStatus.Loading,
                         modifier = Modifier.fillMaxWidth()
                     ) {
-
                         Text("Verifica connessione")
-
                     }
                 }
             }
 
             Spacer(modifier = Modifier.height(32.dp))
 
+            // Motto
             Text(
                 text = "Allenati. Comprendi. Migliora.",
                 style = MaterialTheme.typography.titleMedium,
                 color = MaterialTheme.colorScheme.secondary,
-                fontWeight = FontWeight.Bold
+                fontWeight = FontWeight.Bold,
+                textAlign = TextAlign.Center
+            )
+
+            Spacer(modifier = Modifier.height(16.dp))
+
+            Text(
+                text = "Ogni grande risultato parte dai fondamentali.",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                textAlign = TextAlign.Center
             )
         }
     }
