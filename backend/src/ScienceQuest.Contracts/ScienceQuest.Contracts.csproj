@@ -1,8 +1,10 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
+
   <ItemGroup>
     <ProjectReference Include="..\ScienceQuest.Application\ScienceQuest.Application.csproj" />
     <ProjectReference Include="..\ScienceQuest.Domain\ScienceQuest.Domain.csproj" />
   </ItemGroup>
+
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
