@@ -3,6 +3,7 @@ using ScienceQuest.Application.Abstractions;
 using ScienceQuest.Application.StudySessions;
 using ScienceQuest.Infrastructure.Persistence;
 using ScienceQuest.Infrastructure.AI;
+using ScienceQuest.Api.Diagnostics;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -36,6 +37,22 @@ builder.Services.AddSingleton<ILlmClient>(
         aiDeployment));
 
 var app = builder.Build();
+
+if (args.Contains(
+    "ai-test",
+    StringComparer.OrdinalIgnoreCase))
+{
+    using var scope = app.Services.CreateScope();
+
+    var llmClient = scope.ServiceProvider
+        .GetRequiredService<ILlmClient>();
+
+    var result = await AiInferenceDiagnostic.RunAsync(
+        llmClient);
+
+    Environment.ExitCode = result;
+    return;
+}
 
 if (app.Environment.IsDevelopment())
 {
